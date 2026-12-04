@@ -17,7 +17,7 @@
         "build": "wp-scripts build --webpack-copy-php",
         "lint:js": "wp-scripts lint-js",
         "lint:css": "wp-scripts lint-style",
-        "package": "npm run build && rm -rf dist elementary-info-box.zip && mkdir -p dist/elementary-info-box && cp elementary-info-box.php readme.txt README.md LICENSE dist/elementary-info-box/ && cp -R build dist/elementary-info-box/ && (cd dist && zip -rq ../elementary-info-box.zip elementary-info-box -x '*.DS_Store') && rm -rf dist"
+        "package": "npm run build && rm -rf dist elementary-info-box.zip && mkdir -p dist/elementary-info-box && cp elementary-info-box.php readme.txt LICENSE dist/elementary-info-box/ && cp -R build dist/elementary-info-box/ && (cd dist && zip -rq ../elementary-info-box.zip elementary-info-box -x '*.DS_Store') && rm -rf dist"
     },
     "dependencies": {
         "swiper": "^11.2.0"

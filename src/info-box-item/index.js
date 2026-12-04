@@ -28,7 +28,7 @@ const cardItemIcon = (
     </svg>
 );
 
-registerBlockType(metadata.name, {
+registerBlockType(metadata, {
     icon: cardItemIcon,
     edit: Edit,
     save,

@@ -42,7 +42,7 @@ const infoBoxGridIcon = (
     </svg>
 );
 
-registerBlockType(metadata.name, {
+registerBlockType(metadata, {
     icon: infoBoxGridIcon,
     edit: Edit,
     save,
