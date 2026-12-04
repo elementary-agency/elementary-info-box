@@ -13,11 +13,11 @@
     },
     "license": "GPL-2.0-or-later",
     "scripts": {
-        "start": "wp-scripts start info-box-grid/index=src/info-box-grid/index.js info-box-grid/view=src/info-box-grid/view.js info-box-item/index=src/info-box-item/index.js --webpack-copy-php",
-        "build": "wp-scripts build info-box-grid/index=src/info-box-grid/index.js info-box-grid/view=src/info-box-grid/view.js info-box-item/index=src/info-box-item/index.js --webpack-copy-php",
+        "start": "wp-scripts start --webpack-copy-php",
+        "build": "wp-scripts build --webpack-copy-php",
         "lint:js": "wp-scripts lint-js",
         "lint:css": "wp-scripts lint-style",
-        "package": "npm run build && rm -rf dist elementary-info-box.zip && mkdir -p dist/elementary-info-box && cp elementary-info-box.php readme.txt README.md dist/elementary-info-box/ && cp -R build dist/elementary-info-box/ && (cd dist && zip -rq ../elementary-info-box.zip elementary-info-box -x '*.DS_Store') && rm -rf dist"
+        "package": "npm run build && rm -rf dist elementary-info-box.zip && mkdir -p dist/elementary-info-box && cp elementary-info-box.php readme.txt README.md LICENSE dist/elementary-info-box/ && cp -R build dist/elementary-info-box/ && (cd dist && zip -rq ../elementary-info-box.zip elementary-info-box -x '*.DS_Store') && rm -rf dist"
     },
     "dependencies": {
         "swiper": "^11.2.0"
