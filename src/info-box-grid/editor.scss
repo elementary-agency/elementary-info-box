@@ -1,0 +1,269 @@
+/**
+ * Elementary Info Box — Block Editor & Inspector UI Styles.
+ */
+
+/* ==========================================================================
+   Editor Canvas Device Synchronization (D / T / M)
+   ========================================================================== */
+
+.eib-editor-root[data-eib-preview-device="desktop"] {
+    --eib-active-cols: var(--eib-cols-desktop, 3);
+    --eib-active-gap: var(--eib-gap-desktop, 24px);
+    --eib-active-card-pad: var(--eib-card-pad-desktop, 32px);
+    --eib-active-card-min-h: var(--eib-card-min-h-desktop, 0px);
+    --eib-active-stage-pad: var(--eib-stage-pad-desktop, 0px);
+    --eib-active-arrow-pos: var(--eib-arrow-pos-desktop, 16px);
+    --eib-active-arrow-size: var(--eib-arrow-size-desktop, 44px);
+    --eib-active-arrow-icon: var(--eib-arrow-icon-desktop, 20px);
+}
+
+.eib-editor-root[data-eib-preview-device="tablet"] {
+    --eib-active-cols: var(--eib-cols-tablet, 2);
+    --eib-active-gap: var(--eib-gap-tablet, 20px);
+    --eib-active-card-pad: var(--eib-card-pad-tablet, 24px);
+    --eib-active-card-min-h: var(--eib-card-min-h-tablet, 0px);
+    --eib-active-stage-pad: var(--eib-stage-pad-tablet, 0px);
+    --eib-active-arrow-pos: var(--eib-arrow-pos-tablet, 12px);
+    --eib-active-arrow-size: var(--eib-arrow-size-tablet, 40px);
+    --eib-active-arrow-icon: var(--eib-arrow-icon-tablet, 18px);
+}
+
+.eib-editor-root[data-eib-preview-device="mobile"] {
+    --eib-active-cols: var(--eib-cols-mobile, 1);
+    --eib-active-gap: var(--eib-gap-mobile, 16px);
+    --eib-active-card-pad: var(--eib-card-pad-mobile, 20px);
+    --eib-active-card-min-h: var(--eib-card-min-h-mobile, 0px);
+    --eib-active-stage-pad: var(--eib-stage-pad-mobile, 0px);
+    --eib-active-arrow-pos: var(--eib-arrow-pos-mobile, 8px);
+    --eib-active-arrow-size: var(--eib-arrow-size-mobile, 36px);
+    --eib-active-arrow-icon: var(--eib-arrow-icon-mobile, 16px);
+}
+
+/* Editor Grid Mode */
+.eib-editor-root.eib-editor-mode-grid {
+    .eib-stage {
+        padding-inline: 0;
+    }
+
+    .eib-viewport {
+        overflow: visible;
+    }
+
+    .eib-track {
+        display: grid;
+        grid-template-columns: repeat(var(--eib-active-cols, 3), minmax(0, 1fr));
+        gap: var(--eib-active-gap, 24px);
+    }
+
+    .eib-item {
+        margin: 0;
+    }
+}
+
+/* Editor Live Carousel Preview Mode */
+.eib-editor-root.eib-editor-mode-carousel {
+    .eib-viewport {
+        overflow: hidden;
+    }
+
+    .eib-track {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--eib-active-gap, 24px);
+        transition: transform var(--eib-transition-speed, 400ms) ease;
+        transform: translateX(calc(-1 * var(--eib-preview-index, 0) * ((100% + var(--eib-active-gap, 24px)) / var(--eib-active-cols, 3))));
+    }
+
+    .eib-item {
+        flex: 0 0 calc((100% - (var(--eib-active-cols, 3) - 1) * var(--eib-active-gap, 24px)) / var(--eib-active-cols, 3));
+        max-width: calc((100% - (var(--eib-active-cols, 3) - 1) * var(--eib-active-gap, 24px)) / var(--eib-active-cols, 3));
+        margin: 0;
+    }
+}
+
+/* Selected Card Outline & Add Card Bar in Canvas */
+.eib-editor-root {
+
+    .eib-item.is-selected>.eib-card,
+    .eib-item.has-child-selected>.eib-card {
+        outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+        outline-offset: 2px;
+    }
+
+    /* Avoid hover lift jumping while typing inside the editor */
+    &.eib-has-hover-lift .eib-card:hover {
+        transform: none;
+    }
+}
+
+.eib-editor-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.eib-editor-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1e1e1e;
+    background: #ffffff;
+    border: 1px dashed #9ca3af;
+    border-radius: 6px;
+    cursor: pointer;
+    transition:
+        border-color 0.15s ease,
+        color 0.15s ease,
+        background-color 0.15s ease;
+
+    &:hover {
+        color: var(--wp-admin-theme-color, #3858e9);
+        border-color: var(--wp-admin-theme-color, #3858e9);
+        background: rgba(56, 88, 233, 0.04);
+    }
+}
+
+/* ==========================================================================
+   Inspector Controls UI (Matches Elementary Gallery Design System)
+   ========================================================================== */
+
+.eib-responsive-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+}
+
+.eib-device-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    background: #f3f4f6;
+    border-radius: 5px;
+}
+
+.eib-device-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 5px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    color: #4b5563;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+        color: #111827;
+    }
+
+    &.is-active {
+        color: #ffffff;
+        background: var(--wp-admin-theme-color, #3858e9);
+    }
+}
+
+.eib-state-tabs {
+    margin: 16px 0 12px;
+
+    .components-button-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+
+        .components-button {
+            justify-content: center;
+        }
+    }
+}
+
+.eib-color-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.eib-color-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.eib-color-row__label {
+    font-size: 12px;
+    color: #1e1e1e;
+}
+
+.eib-color-row__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: #374151;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover {
+        border-color: #9ca3af;
+    }
+}
+
+.eib-color-row__value {
+    max-width: 88px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.eib-color-popover {
+    width: 260px;
+    padding: 12px;
+}
+
+.eib-color-popover__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.eib-color-popover__actions {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.eib-panel-add-action {
+    margin-top: 12px;
+
+    .eib-add-card-panel-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.eib-panel-notice {
+    margin: 0 0 12px;
+}
