@@ -1,52 +1,67 @@
 import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
 
-export default function save({ attributes }) {
-    const {
-        verticalAlign,
-        cardLinkUrl,
-        cardLinkNewTab,
-        cardLinkAriaLabel,
-    } = attributes;
+const ALLOWED_JUSTIFY = [
+	'flex-start',
+	'center',
+	'flex-end',
+	'space-between',
+];
 
-    const cleanUrl = typeof cardLinkUrl === 'string' ? cardLinkUrl.trim() : '';
+export default function save( { attributes } ) {
+	const {
+		verticalAlign,
+		cardLinkUrl,
+		cardLinkNewTab,
+		cardLinkAriaLabel,
+	} = attributes;
 
-    const itemClasses = [
-        'eib-item',
-        'swiper-slide',
-        cleanUrl ? 'eib-item--has-link' : '',
-    ]
-        .filter(Boolean)
-        .join(' ');
+	const rawUrl = typeof cardLinkUrl === 'string' ? cardLinkUrl.trim() : '';
+	const cleanUrl =
+		rawUrl !== '' && ! /^\s*(javascript|data|vbscript):/i.test( rawUrl )
+			? rawUrl
+			: '';
 
-    const inlineStyle = verticalAlign
-        ? { '--eib-item-justify': verticalAlign }
-        : undefined;
+	const safeAlign = ALLOWED_JUSTIFY.includes( verticalAlign )
+		? verticalAlign
+		: '';
 
-    const blockProps = useBlockProps.save({
-        className: itemClasses,
-        style: inlineStyle,
-    });
+	const itemClasses = [
+		'eib-item',
+		'swiper-slide',
+		cleanUrl ? 'eib-item--has-link' : '',
+	]
+		.filter( Boolean )
+		.join( ' ' );
 
-    const innerBlocksProps = useInnerBlocksProps.save({
-        className: 'eib-card__inner',
-    });
+	const inlineStyle = safeAlign
+		? { '--eib-item-justify': safeAlign }
+		: undefined;
 
-    return (
-        <div {...blockProps}>
-            <div className="eib-card">
-                <div {...innerBlocksProps} />
-                {cleanUrl && (
-                    <a
-                        className="eib-card__overlay-link"
-                        href={cleanUrl}
-                        target={cardLinkNewTab ? '_blank' : undefined}
-                        rel={
-                            cardLinkNewTab ? 'noopener noreferrer' : undefined
-                        }
-                        aria-label={cardLinkAriaLabel || undefined}
-                    />
-                )}
-            </div>
-        </div>
-    );
+	const blockProps = useBlockProps.save( {
+		className: itemClasses,
+		style: inlineStyle,
+	} );
+
+	const innerBlocksProps = useInnerBlocksProps.save( {
+		className: 'eib-card__inner',
+	} );
+
+	return (
+		<div { ...blockProps }>
+			<div className="eib-card">
+				<div { ...innerBlocksProps } />
+				{ cleanUrl && (
+					<a
+						className="eib-card__overlay-link"
+						href={ cleanUrl }
+						target={ cardLinkNewTab ? '_blank' : undefined }
+						rel={
+							cardLinkNewTab ? 'noopener noreferrer' : undefined
+						}
+						aria-label={ cardLinkAriaLabel || undefined }
+					/>
+				) }
+			</div>
+		</div>
+	);
 }
