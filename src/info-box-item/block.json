@@ -1,44 +1,44 @@
 {
-    "apiVersion": 3,
-    "name": "elementary/info-box-item",
-    "version": "1.0.0",
-    "title": "Info Box Card",
-    "category": "design",
-    "parent": [
-        "elementary/info-box-grid"
-    ],
-    "description": "Flexible InnerBlocks card item inside Elementary Info Box.",
-    "keywords": [
-        "card",
-        "box",
-        "item",
-        "slide",
-        "container"
-    ],
-    "textdomain": "elementary-info-box",
-    "supports": {
-        "reusable": false,
-        "html": false,
-        "customClassName": true,
-        "anchor": true
-    },
-    "attributes": {
-        "verticalAlign": {
-            "type": "string",
-            "default": ""
-        },
-        "cardLinkUrl": {
-            "type": "string",
-            "default": ""
-        },
-        "cardLinkNewTab": {
-            "type": "boolean",
-            "default": false
-        },
-        "cardLinkAriaLabel": {
-            "type": "string",
-            "default": ""
-        }
-    },
-    "editorScript": "file:./index.js"
+	"apiVersion": 3,
+	"name": "elementary/info-box-item",
+	"version": "1.0.1",
+	"title": "Info Box Card",
+	"category": "design",
+	"parent": [
+		"elementary/info-box-grid"
+	],
+	"description": "Flexible InnerBlocks card item inside Elementary Info Box.",
+	"keywords": [
+		"card",
+		"box",
+		"item",
+		"slide",
+		"container"
+	],
+	"textdomain": "elementary-info-box",
+	"supports": {
+		"reusable": false,
+		"html": false,
+		"customClassName": true,
+		"anchor": true
+	},
+	"attributes": {
+		"verticalAlign": {
+			"type": "string",
+			"default": ""
+		},
+		"cardLinkUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"cardLinkNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"cardLinkAriaLabel": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "file:./index.js"
 }

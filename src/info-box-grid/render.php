@@ -302,11 +302,11 @@ if ( ! function_exists( 'elementary_info_box_render_grid_block_template' ) ) {
 				'mobilePeek'            => $mobile_peek,
 				'itemCount'             => $item_count,
 				'a11y'                  => array(
-					'prevSlideMessage'        => esc_html__( 'Previous slide', 'elementary-info-box' ),
-					'nextSlideMessage'        => esc_html__( 'Next slide', 'elementary-info-box' ),
+					'prevSlideMessage'        => __( 'Previous slide', 'elementary-info-box' ),
+					'nextSlideMessage'        => __( 'Next slide', 'elementary-info-box' ),
 					'paginationBulletMessage' => sprintf(
 						/* translators: %s: Slide index token ({{index}}) replaced by Swiper. */
-						esc_html__( 'Go to slide %s', 'elementary-info-box' ),
+						__( 'Go to slide %s', 'elementary-info-box' ),
 						'{{index}}'
 					),
 				),
@@ -331,8 +331,8 @@ if ( ! function_exists( 'elementary_info_box_render_grid_block_template' ) ) {
 		<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute values escaped by get_block_wrapper_attributes(). ?>>
 			<div class="eib-shell">
 				<div class="eib-stage">
-					<div class="eib-viewport<?php echo $needs_carousel ? ' swiper' : ''; ?>">
-						<div class="eib-track<?php echo $needs_carousel ? ' swiper-wrapper' : ''; ?>">
+					<div class="<?php echo esc_attr( $needs_carousel ? 'eib-viewport swiper' : 'eib-viewport' ); ?>">
+						<div class="<?php echo esc_attr( $needs_carousel ? 'eib-track swiper-wrapper' : 'eib-track' ); ?>">
 							<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered InnerBlocks HTML from WordPress core block parser. ?>
 						</div>
 					</div>
