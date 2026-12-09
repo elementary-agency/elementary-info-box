@@ -3,7 +3,7 @@
  * Plugin Name:       Elementary Info Box – Responsive Card Grid & Carousel for FSE
  * Plugin URI:        https://github.com/elementary-agency/elementary-info-box
  * Description:       Flexible InnerBlocks container card grid and responsive carousel block built natively for WordPress Full Site Editing (FSE).
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Elementary Agency
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'ELEMENTARY_INFO_BOX_VERSION' ) ) {
-	define( 'ELEMENTARY_INFO_BOX_VERSION', '1.0.1' );
+	define( 'ELEMENTARY_INFO_BOX_VERSION', '1.0.2' );
 }
 
 if ( ! function_exists( 'elementary_info_box_clamp_int' ) ) {

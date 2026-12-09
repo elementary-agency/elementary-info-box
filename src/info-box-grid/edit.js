@@ -1,5 +1,5 @@
 /**
- * Elementary Info Box — Parent Grid & Hybrid Carousel Editor Component (v1.0.1).
+ * Elementary Info Box — Parent Grid & Hybrid Carousel Editor Component (v1.0.2).
  */
 import { __, sprintf } from '@wordpress/i18n';
 import { useState, useEffect, useMemo } from '@wordpress/element';
@@ -17,7 +17,6 @@ import {
 	ToggleControl,
 	SelectControl,
 	Button,
-	ButtonGroup,
 	ToolbarGroup,
 	ToolbarButton,
 	Dropdown,
@@ -120,7 +119,9 @@ function isTransparentColor( colorValue ) {
 
 function buildEditorColorPalettes( blockEditorSettings ) {
 	const rawFeaturesPalette =
-		blockEditorSettings?.__experimentalFeatures?.color?.palette || {};
+		blockEditorSettings?.color?.palette ||
+		blockEditorSettings?.__experimentalFeatures?.color?.palette ||
+		{};
 
 	const normalizeList = ( list ) => {
 		if ( ! Array.isArray( list ) ) {
@@ -157,34 +158,13 @@ function buildEditorColorPalettes( blockEditorSettings ) {
 	const customPalette = [ ...customOrigins, ...extraLegacy ];
 
 	const essentialDefaults = [
-		{
-			name: __( 'Transparent', 'elementary-info-box' ),
-			color: 'transparent',
-		},
-		{
-			name: __( 'White', 'elementary-info-box' ),
-			color: '#FFFFFF',
-		},
-		{
-			name: __( 'Soft Surface', 'elementary-info-box' ),
-			color: '#F9FAFB',
-		},
-		{
-			name: __( 'Light Gray', 'elementary-info-box' ),
-			color: '#E5E7EB',
-		},
-		{
-			name: __( 'Medium Gray', 'elementary-info-box' ),
-			color: '#9CA3AF',
-		},
-		{
-			name: __( 'Dark Gray', 'elementary-info-box' ),
-			color: '#374151',
-		},
-		{
-			name: __( 'Black', 'elementary-info-box' ),
-			color: '#111111',
-		},
+		{ name: __( 'Transparent', 'elementary-info-box' ), color: 'transparent' },
+		{ name: __( 'White', 'elementary-info-box' ), color: '#FFFFFF' },
+		{ name: __( 'Soft Surface', 'elementary-info-box' ), color: '#F9FAFB' },
+		{ name: __( 'Light Gray', 'elementary-info-box' ), color: '#E5E7EB' },
+		{ name: __( 'Medium Gray', 'elementary-info-box' ), color: '#9CA3AF' },
+		{ name: __( 'Dark Gray', 'elementary-info-box' ), color: '#374151' },
+		{ name: __( 'Black', 'elementary-info-box' ), color: '#111111' },
 	];
 
 	const seenDefaults = new Set(
@@ -222,21 +202,9 @@ function buildEditorColorPalettes( blockEditorSettings ) {
 
 function ResponsiveLabel( { label, activeDevice, onSelectDevice } ) {
 	const devices = [
-		{
-			id: 'Desktop',
-			label: __( 'Desktop', 'elementary-info-box' ),
-			short: 'D',
-		},
-		{
-			id: 'Tablet',
-			label: __( 'Tablet', 'elementary-info-box' ),
-			short: 'T',
-		},
-		{
-			id: 'Mobile',
-			label: __( 'Mobile', 'elementary-info-box' ),
-			short: 'M',
-		},
+		{ id: 'Desktop', label: __( 'Desktop', 'elementary-info-box' ), short: 'D' },
+		{ id: 'Tablet', label: __( 'Tablet', 'elementary-info-box' ), short: 'T' },
+		{ id: 'Mobile', label: __( 'Mobile', 'elementary-info-box' ), short: 'M' },
 	];
 
 	return (
@@ -334,10 +302,7 @@ function ThemeColorControl( {
 									size="small"
 									onClick={ () => onChange( 'transparent' ) }
 								>
-									{ __(
-										'Transparent',
-										'elementary-info-box'
-									) }
+									{ __( 'Transparent', 'elementary-info-box' ) }
 								</Button>
 								<Button
 									variant="tertiary"
@@ -446,50 +411,26 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	const modeOptions = useMemo(
 		() => [
-			{
-				label: __( 'Grid (Static)', 'elementary-info-box' ),
-				value: 'grid',
-			},
-			{
-				label: __( 'Carousel (Slider)', 'elementary-info-box' ),
-				value: 'carousel',
-			},
+			{ label: __( 'Grid (Static)', 'elementary-info-box' ), value: 'grid' },
+			{ label: __( 'Carousel (Slider)', 'elementary-info-box' ), value: 'carousel' },
 		],
 		[]
 	);
 
 	const arrowPositionOptions = useMemo(
 		() => [
-			{
-				label: __( 'Inside', 'elementary-info-box' ),
-				value: 'inside',
-			},
-			{
-				label: __( 'Outside', 'elementary-info-box' ),
-				value: 'outside',
-			},
+			{ label: __( 'Inside', 'elementary-info-box' ), value: 'inside' },
+			{ label: __( 'Outside', 'elementary-info-box' ), value: 'outside' },
 		],
 		[]
 	);
 
 	const cardVerticalAlignOptions = useMemo(
 		() => [
-			{
-				label: __( 'Top', 'elementary-info-box' ),
-				value: 'flex-start',
-			},
-			{
-				label: __( 'Center', 'elementary-info-box' ),
-				value: 'center',
-			},
-			{
-				label: __( 'Bottom', 'elementary-info-box' ),
-				value: 'flex-end',
-			},
-			{
-				label: __( 'Space Between', 'elementary-info-box' ),
-				value: 'space-between',
-			},
+			{ label: __( 'Top', 'elementary-info-box' ), value: 'flex-start' },
+			{ label: __( 'Center', 'elementary-info-box' ), value: 'center' },
+			{ label: __( 'Bottom', 'elementary-info-box' ), value: 'flex-end' },
+			{ label: __( 'Space Between', 'elementary-info-box' ), value: 'space-between' },
 		],
 		[]
 	);
@@ -500,10 +441,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			{ label: __( 'Subtle (SM)', 'elementary-info-box' ), value: 'sm' },
 			{ label: __( 'Medium (MD)', 'elementary-info-box' ), value: 'md' },
 			{ label: __( 'Large (LG)', 'elementary-info-box' ), value: 'lg' },
-			{
-				label: __( 'Extra Large (XL)', 'elementary-info-box' ),
-				value: 'xl',
-			},
+			{ label: __( 'Extra Large (XL)', 'elementary-info-box' ), value: 'xl' },
 		],
 		[]
 	);
@@ -517,30 +455,33 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		( select ) => {
 			let currentDevice = 'Desktop';
 			const editorStore = select( 'core/editor' );
-			const editPostStore = select( 'core/edit-post' );
-			const editSiteStore = select( 'core/edit-site' );
 
 			if (
 				editorStore &&
 				typeof editorStore.getDeviceType === 'function'
 			) {
 				currentDevice = editorStore.getDeviceType() || 'Desktop';
-			} else if (
-				editPostStore &&
-				typeof editPostStore.__experimentalGetPreviewDeviceType ===
-					'function'
-			) {
-				currentDevice =
-					editPostStore.__experimentalGetPreviewDeviceType() ||
-					'Desktop';
-			} else if (
-				editSiteStore &&
-				typeof editSiteStore.__experimentalGetPreviewDeviceType ===
-					'function'
-			) {
-				currentDevice =
-					editSiteStore.__experimentalGetPreviewDeviceType() ||
-					'Desktop';
+			} else {
+				const editPostStore = select( 'core/edit-post' );
+				const editSiteStore = select( 'core/edit-site' );
+
+				if (
+					editPostStore &&
+					typeof editPostStore.__experimentalGetPreviewDeviceType ===
+						'function'
+				) {
+					currentDevice =
+						editPostStore.__experimentalGetPreviewDeviceType() ||
+						'Desktop';
+				} else if (
+					editSiteStore &&
+					typeof editSiteStore.__experimentalGetPreviewDeviceType ===
+						'function'
+				) {
+					currentDevice =
+						editSiteStore.__experimentalGetPreviewDeviceType() ||
+						'Desktop';
+				}
 			}
 
 			const normalizedDevice = [ 'Desktop', 'Tablet', 'Mobile' ].includes(
@@ -1302,13 +1243,21 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 
 					<div className="eib-state-tabs">
-						<ButtonGroup>
+						<div
+							role="group"
+							className="components-button-group"
+							aria-label={ __(
+								'Card appearance state',
+								'elementary-info-box'
+							) }
+						>
 							<Button
 								variant={
 									cardColorTab === 'normal'
 										? 'primary'
 										: 'secondary'
 								}
+								aria-pressed={ cardColorTab === 'normal' }
 								onClick={ () => setCardColorTab( 'normal' ) }
 							>
 								{ __( 'Normal', 'elementary-info-box' ) }
@@ -1319,11 +1268,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 										? 'primary'
 										: 'secondary'
 								}
+								aria-pressed={ cardColorTab === 'hover' }
 								onClick={ () => setCardColorTab( 'hover' ) }
 							>
 								{ __( 'Hover', 'elementary-info-box' ) }
 							</Button>
-						</ButtonGroup>
+						</div>
 					</div>
 
 					{ cardColorTab === 'normal' ? (
@@ -1529,12 +1479,22 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							/>
 
 							<div className="eib-state-tabs">
-								<ButtonGroup>
+								<div
+									role="group"
+									className="components-button-group"
+									aria-label={ __(
+										'Arrow style state',
+										'elementary-info-box'
+									) }
+								>
 									<Button
 										variant={
 											arrowColorTab === 'normal'
 												? 'primary'
 												: 'secondary'
+										}
+										aria-pressed={
+											arrowColorTab === 'normal'
 										}
 										onClick={ () =>
 											setArrowColorTab( 'normal' )
@@ -1551,13 +1511,16 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 												? 'primary'
 												: 'secondary'
 										}
+										aria-pressed={
+											arrowColorTab === 'hover'
+										}
 										onClick={ () =>
 											setArrowColorTab( 'hover' )
 										}
 									>
 										{ __( 'Hover', 'elementary-info-box' ) }
 									</Button>
-								</ButtonGroup>
+								</div>
 							</div>
 
 							{ arrowColorTab === 'normal' ? (

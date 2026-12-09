@@ -2,9 +2,9 @@
 Contributors: elementaryagency
 Tags: gutenberg, fse, info-box, cards, carousel
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,11 @@ No. When Desktop, Tablet, and Mobile are all set to Grid mode, zero frontend Jav
 Yes. Every card (`elementary/info-box-item`) uses unrestricted Gutenberg `InnerBlocks`, supporting core and third-party blocks alike.
 
 == Changelog ==
+
+= 1.0.2 =
+* Tested and verified full compatibility with WordPress 7.2.
+* Replaced deprecated `ButtonGroup` usage in block inspector controls with accessible state switchers.
+* Updated editor color palette and device preview store lookups for modern block editor compatibility.
 
 = 1.0.1 =
 * Enforced full WordPress.org Coding Standards and Plugin Check compliance with long function/asset prefixes (`elementary_info_box_`), isolated template rendering scope, strict CSS color validation, and locale-safe numeric formatting.

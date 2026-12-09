@@ -1,7 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "elementary/info-box-grid",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"title": "Elementary Info Box",
 	"category": "design",
 	"description": "Responsive card grid and hybrid carousel with flexible InnerBlocks containers for Full Site Editing.",
