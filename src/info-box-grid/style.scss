@@ -1,5 +1,5 @@
 /**
- * Elementary Info Box — Frontend & Shared Styles (Prefix: eib-).
+ * Elementary Info Box — Frontend & Shared Styles (v1.0.3, Prefix: eib-).
  */
 
 .eib-root {
@@ -15,12 +15,37 @@
 	position: relative;
 	box-sizing: border-box;
 	width: 100%;
+	max-width: 100%;
+	min-width: 0;
 
 	*,
 	*::before,
 	*::after {
 		box-sizing: border-box;
 	}
+}
+
+// Allow negative-margin full-bleed expansion ONLY inside non-flex/non-grid block-flow containers.
+:is(.has-global-padding, .is-layout-constrained, .is-layout-flow, .entry-content):not(.is-layout-flex):not(.is-layout-grid):not(.wp-block-uagb-container)
+	> :is(.wp-block-elementary-info-box-grid, .eib-root).alignfull {
+	width: auto;
+	max-width: none;
+}
+
+// Keep explicit 100% width constraints inside all Flex, Stack, Grid, and Spectra containers (prevents Swiper ResizeObserver width explosion).
+:is(.is-layout-flex, .is-layout-grid, .wp-block-uagb-container, .uagb-container-inner-blocks-wrap)
+	> :is(.wp-block-elementary-info-box-grid, .eib-root),
+:is(.is-layout-flex, .is-layout-grid, .wp-block-uagb-container, .uagb-container-inner-blocks-wrap)
+	> :is(.wp-block-elementary-info-box-grid, .eib-root).alignfull {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+}
+
+// Prevent flex-basis growth in horizontal Flex Rows without collapsing vertical Flex Stacks.
+.is-layout-flex:not(.is-vertical) > :is(.wp-block-elementary-info-box-grid, .eib-root),
+.is-layout-flex:not(.is-vertical) > :is(.wp-block-elementary-info-box-grid, .eib-root).alignfull {
+	flex: 1 1 0%;
 }
 
 @media (min-width: 768px) and (max-width: 1024px) {
@@ -52,17 +77,38 @@
 .eib-shell {
 	position: relative;
 	width: 100%;
+	max-width: min(100%, 100vw);
+	min-width: 0;
 }
 
 .eib-stage {
 	position: relative;
 	width: 100%;
+	max-width: min(100%, 100vw);
+	min-width: 0;
 	padding-inline: var(--eib-active-stage-pad, 0px);
 }
 
 .eib-viewport {
+	position: relative;
 	width: 100%;
+	max-width: min(100%, 100vw);
+	min-width: 0;
 	overflow: hidden;
+
+	&.swiper-initialized {
+		.swiper-wrapper {
+			position: relative;
+			width: 100%;
+			display: flex;
+			box-sizing: content-box;
+		}
+
+		.swiper-slide {
+			flex-shrink: 0;
+			min-width: 0;
+		}
+	}
 }
 
 /* ==========================================================================
@@ -231,6 +277,7 @@
 	display: flex;
 	flex-direction: column;
 	width: 100%;
+	min-width: 0;
 	min-height: var(--eib-active-card-min-h, 0px);
 	padding: var(--eib-active-card-pad, 24px);
 	background-color: var(--eib-card-bg, #ffffff);
@@ -265,6 +312,7 @@
 	justify-content: var(--eib-item-justify, var(--eib-card-justify, flex-start));
 	gap: var(--eib-card-content-gap, 12px);
 	width: 100%;
+	min-width: 0;
 
 	> * {
 		margin-top: 0;

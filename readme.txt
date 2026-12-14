@@ -4,7 +4,7 @@ Tags: gutenberg, fse, info-box, cards, carousel
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ No. When Desktop, Tablet, and Mobile are all set to Grid mode, zero frontend Jav
 Yes. Every card (`elementary/info-box-item`) uses unrestricted Gutenberg `InnerBlocks`, supporting core and third-party blocks alike.
 
 == Changelog ==
+
+= 1.0.3 =
+* Fixed carousel width overflow inside Flex, Stack, Grid, and Spectra containers.
 
 = 1.0.2 =
 * Tested and verified full compatibility with WordPress 7.2.
