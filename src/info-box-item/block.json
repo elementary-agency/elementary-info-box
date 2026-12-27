@@ -1,7 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "elementary/info-box-item",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"title": "Info Box Card",
 	"category": "design",
 	"parent": [

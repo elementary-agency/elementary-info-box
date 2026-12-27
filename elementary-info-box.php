@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Elementary Info Box – Responsive Card Grid & Carousel for FSE
  * Plugin URI:        https://github.com/elementary-agency/elementary-info-box
- * Description:       Flexible InnerBlocks container card grid and responsive carousel block built natively for WordPress Full Site Editing (FSE).
- * Version:           1.0.3
+ * Description:       [Discontinued — Moved to Elementary Blocks] Flexible InnerBlocks container card grid and responsive carousel block built natively for WordPress Full Site Editing (FSE).
+ * Version:           1.0.4
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Elementary Agency
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'ELEMENTARY_INFO_BOX_VERSION' ) ) {
-	define( 'ELEMENTARY_INFO_BOX_VERSION', '1.0.3' );
+	define( 'ELEMENTARY_INFO_BOX_VERSION', '1.0.4' );
 }
 
 if ( ! function_exists( 'elementary_info_box_clamp_int' ) ) {
@@ -194,3 +194,31 @@ function elementary_info_box_register_blocks(): void {
 	}
 }
 add_action( 'init', 'elementary_info_box_register_blocks' );
+
+/**
+ * Displays a deprecation notice on the Plugins screen directing administrators to Elementary Blocks.
+ */
+if ( ! function_exists( 'elementary_info_box_deprecation_admin_notice' ) ) {
+	function elementary_info_box_deprecation_admin_notice() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'plugins' !== $screen->id || ! current_user_can( 'install_plugins' ) ) {
+			return;
+		}
+
+		$install_url = admin_url( 'plugin-install.php?s=Elementary+Blocks&tab=search&type=term' );
+		?>
+		<div class="notice notice-warning is-dismissible">
+			<p>
+				<strong><?php echo esc_html( 'Elementary Info Box' ); ?>:</strong>
+				<?php echo esc_html__( 'Standalone development of this plugin has ended and continues as Elementary Blocks.', 'elementary-info-box' ); ?>
+				<a href="<?php echo esc_url( $install_url ); ?>"><?php echo esc_html__( 'Install Elementary Blocks', 'elementary-info-box' ); ?></a>
+				|
+				<a href="<?php echo esc_url( 'https://wordpress.org/plugins/elementary-blocks/' ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'WordPress.org', 'elementary-info-box' ); ?></a>
+				|
+				<a href="<?php echo esc_url( 'https://github.com/elementary-agency/elementary-blocks' ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'GitHub', 'elementary-info-box' ); ?></a>
+			</p>
+		</div>
+		<?php
+	}
+}
+add_action( 'admin_notices', 'elementary_info_box_deprecation_admin_notice' );

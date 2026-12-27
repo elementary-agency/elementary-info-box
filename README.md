@@ -1,10 +1,15 @@
+> [!IMPORTANT]
+> **Obsolete — Continued as Elementary Blocks:** Standalone development of **Elementary Info Box** has ended. Active development continues in **[Elementary Blocks](https://wordpress.org/plugins/elementary-blocks/)**.
+> - **WordPress.org:** https://wordpress.org/plugins/elementary-blocks/
+> - **GitHub:** https://github.com/elementary-agency/elementary-blocks (`https://github.com/elementary-agency/elementary-blocks.git`)
+
 # Elementary Info Box – Responsive Card Grid & Carousel for FSE
 
 Lightweight, FSE-native WordPress Gutenberg block plugin providing flexible **InnerBlocks** container cards with per-device **CSS Grid** and **Swiper Carousel** switching.
 
 - **Plugin URI:** https://github.com/elementary-agency/elementary-info-box
 - **Author:** [Elementary Agency](https://elementary.com.tr)
-- **Version:** 1.0.1
+- **Version:** 1.0.4
 - **License:** GPL-2.0-or-later
 - **Requires WordPress:** 6.4+ (Tested up to 7.1) | **Requires PHP:** 7.4+
 - **Blocks:** `elementary/info-box-grid` (Parent) & `elementary/info-box-item` (Child)

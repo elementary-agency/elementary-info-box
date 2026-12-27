@@ -4,13 +4,17 @@ Tags: gutenberg, fse, info-box, cards, carousel
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Flexible InnerBlocks container card grid and responsive hybrid carousel built natively for WordPress Full Site Editing (FSE).
 
 == Description ==
+
+**IMPORTANT — Discontinued & Moved to Elementary Blocks:** Standalone development of **Elementary Info Box** has ended. Active development continues in **[Elementary Blocks](https://wordpress.org/plugins/elementary-blocks/)** ([GitHub Repository](https://github.com/elementary-agency/elementary-blocks)).
+
+Active development continues as the dynamic Elementary Info Box (elementary/info-box) block inside Elementary Blocks.
 
 **Elementary Info Box** combines a pure CSS Grid layout with an optional, breakpoint-aware Swiper carousel where every card is an unrestricted Gutenberg `InnerBlocks` container.
 
@@ -50,6 +54,10 @@ Yes. Every card (`elementary/info-box-item`) uses unrestricted Gutenberg `InnerB
 
 == Changelog ==
 
+= 1.0.4 =
+* Discontinued standalone plugin: active development has moved to Elementary Blocks (https://wordpress.org/plugins/elementary-blocks/).
+* Added migration guidance and Plugins screen notice directing users to Elementary Blocks (https://github.com/elementary-agency/elementary-blocks).
+
 = 1.0.3 =
 * Fixed carousel width overflow inside Flex, Stack, Grid, and Spectra containers.
 
@@ -65,3 +73,8 @@ Yes. Every card (`elementary/info-box-item`) uses unrestricted Gutenberg `InnerB
 
 = 1.0.0 =
 * Initial release with Parent/Child InnerBlocks architecture, per-device Grid/Carousel hybrid switching, synced D/T/M controls, and theme.json color support.
+
+== Upgrade Notice ==
+
+= 1.0.4 =
+Standalone development has ended. Active development continues as Elementary Blocks (https://wordpress.org/plugins/elementary-blocks/).

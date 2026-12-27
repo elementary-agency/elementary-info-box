@@ -1,14 +1,26 @@
 {
 	"apiVersion": 3,
 	"name": "elementary/info-box-grid",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"title": "Elementary Info Box",
 	"category": "design",
 	"description": "Responsive card grid and hybrid carousel with flexible InnerBlocks containers for Full Site Editing.",
-	"keywords": [ "info box", "cards", "grid", "carousel", "slider", "container", "features", "fse" ],
+	"keywords": [
+		"info box",
+		"cards",
+		"grid",
+		"carousel",
+		"slider",
+		"container",
+		"features",
+		"fse"
+	],
 	"textdomain": "elementary-info-box",
 	"supports": {
-		"align": [ "wide", "full" ],
+		"align": [
+			"wide",
+			"full"
+		],
 		"spacing": {
 			"padding": true,
 			"margin": true
